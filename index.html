@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vel Wons - Franciszek Węsierski</title>
+    <!-- Ładowanie Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Czcionka Inter dla nowoczesnego wyglądu -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        crimsonbrown: {
+                            DEFAULT: '#541F1F',
+                            dark: '#3D1515',
+                            card: '#451818',
+                            surface: '#331111',
+                            border: '#7A3232',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Delikatna animacja unoszenia się strzałki scroll */
+        @keyframes floatArrow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(10px); }
+        }
+        .animate-float {
+            animation: floatArrow 2.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-[#541F1F] text-white font-sans antialiased selection:bg-red-300 selection:text-[#331111] overflow-x-hidden">
+
+    <!-- =====================================================================
+         SEKCJA 1: GÓRNA (BIAŁA GÓRA Z TYTUŁEM "vel Wons" + TŁO .GIF + PRZEJŚCIE ŚCIEMNIAJĄCE)
+         ===================================================================== -->
+    <header class="relative w-full min-h-screen flex flex-col justify-between items-center overflow-hidden bg-white">
+        
+        <!-- TŁO .GIF (Podmień adres w src="" na swój plik, np. src="animacja.gif") -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW51emR2eG16a2E1b3J5Z2w4c3F0c3J6bW85Z2V6Z2V6Z2V6Z2V6/3o7aCTPPm4OHfRLSH6/giphy.gif" 
+                onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/ffffff/541F1F?text=Twoj+Plik+.GIF';"
+                alt="Animowane tło GIF" 
+                class="w-full h-full object-cover object-center opacity-70"
+            >
+            <!-- Białe przejście u góry łączące się z GIF-em -->
+            <div class="absolute inset-0 bg-gradient-to-b from-white via-white/75 to-transparent"></div>
+        </div>
+
+        <!-- GÓRNY TYTUŁ (Na białym tle u góry pośrodku) -->
+        <div class="relative z-10 w-full bg-white border-b-4 border-[#541F1F] px-6 py-10 md:py-14 text-center shadow-[0_6px_0px_rgba(84,31,31,0.2)]">
+            <div class="max-w-5xl mx-auto">
+                <h1 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-[#541F1F] uppercase">
+                    vel Wons
+                </h1>
+                <p class="mt-3 text-base sm:text-xl text-[#3D1515] font-semibold tracking-wide">
+                    autorstwa Franciszka Węsierskiego
+                </p>
+            </div>
+        </div>
+
+        <!-- ŚRODKOWY ELEMENT OPISOWY (Opcjonalny - możesz usunąć, gdy wstawisz własny GIF) -->
+        <div class="relative z-10 my-auto px-4 text-center pointer-events-none">
+            <span class="inline-block px-4 py-1.5 rounded-none bg-white/90 border-2 border-[#541F1F] text-xs sm:text-sm font-bold text-[#541F1F] tracking-widest uppercase shadow-[4px_4px_0px_#541F1F]">
+                Tło w formacie .GIF
+            </span>
+        </div>
+
+        <!-- DOLNA STREFA PRZEJŚCIA: KANCIASTE PRZEJŚCIE + ŚCIEMNIANIE + STRZAŁKA SCROLL -->
+        <div class="relative z-10 w-full pt-24">
+            
+            <!-- Płynny gradient przechodzący w brązowo-czerwony (#541F1F) -->
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#541F1F]/65 to-[#541F1F] pointer-events-none"></div>
+
+            <!-- Duża biała, kanciasta strzałka SCROLL po prawej stronie -->
+            <a href="#projekty" aria-label="Przewiń w dół" class="group absolute right-6 sm:right-12 md:right-20 bottom-6 sm:bottom-10 z-30 flex flex-col items-center animate-float focus:outline-none">
+                <div class="bg-white text-[#541F1F] rounded-none border-2 border-[#331111] p-3 sm:p-4 shadow-[6px_6px_0px_rgba(30,10,10,0.7)] transition-transform duration-300 group-hover:scale-105 flex flex-col items-center">
+                    <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest mb-1">scroll</span>
+                    <!-- Ikona kanciastej strzałki w dół -->
+                    <svg class="w-7 h-7 sm:w-9 sm:h-9 text-[#541F1F]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" d="M12 4v16m0 0l-6-6m6 6l6-6" />
+                    </svg>
+                </div>
+            </a>
+
+            <!-- Kanciasty, geometryczny kształt przechodzący w kolor #541F1F -->
+            <svg class="relative z-20 block w-full h-24 sm:h-36 md:h-44 text-[#541F1F] fill-current" viewBox="0 0 1440 220" preserveAspectRatio="none">
+                <!-- Półprzezroczysta warstwa tylna z ostrymi krawędziami -->
+                <polygon fill-opacity="0.5" points="0,120 260,55 540,115 820,40 1120,105 1440,50 1440,220 0,220"></polygon>
+                <!-- Główny kanciasty horyzont łączący się z dolną sekcją -->
+                <polygon points="0,150 280,85 560,140 860,70 1160,130 1440,80 1440,220 0,220"></polygon>
+            </svg>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         SEKCJA 2: DOLNA BRĄZOWO-CZERWONA PRZESTRZEŃ ("rzeczy które będę robić i pisać o nich")
+         ===================================================================== -->
+    <main id="projekty" class="relative z-20 bg-[#541F1F] min-h-screen px-6 sm:px-10 md:px-16 pt-8 pb-24">
+        <div class="max-w-5xl mx-auto">
+            
+            <!-- Kanciasta linia oddzielająca -->
+            <div class="w-full h-px bg-red-300/30 mb-14"></div>
+
+            <!-- Nagłówek sekcji -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white uppercase">
+                        Rzeczy, które robię i o których piszę
+                    </h2>
+                    <p class="mt-2 text-red-200 text-sm sm:text-base max-w-2xl">
+                        Moje projekty, notatki z postępów, przemyślenia oraz rzeczy, nad którymi aktualnie pracuję.
+                    </p>
+                </div>
+
+                <!-- Kanciasty przycisk dodawania wpisu -->
+                <button onclick="toggleNewPostForm()" class="self-start sm:self-auto px-4 py-2.5 rounded-none bg-[#3D1515] hover:bg-[#331111] border border-red-300/40 text-sm font-medium text-red-100 transition flex items-center gap-2">
+                    <span>+ Dodaj wpis (testowo)</span>
+                </button>
+            </div>
+
+            <!-- Ukryty kanciasty formularz testowy do sprawdzania jak wyglądają nowe wpisy -->
+            <div id="new-post-panel" class="hidden mb-12 p-6 rounded-none bg-[#3D1515] border border-red-300/40">
+                <h3 class="text-lg font-semibold mb-4 text-white uppercase tracking-wide">Nowy wpis na stronie</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-red-200 mb-1">Tytuł wpisu / projektu</label>
+                        <input id="post-title" type="text" placeholder="Np. Mój pierwszy projekt" class="w-full px-4 py-2.5 rounded-none bg-[#331111] border border-red-300/40 text-white placeholder-red-200/40 focus:outline-none focus:border-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-red-200 mb-1">Kategoria</label>
+                        <input id="post-tag" type="text" placeholder="Np. Projekty / Notatki" class="w-full px-4 py-2.5 rounded-none bg-[#331111] border border-red-300/40 text-white placeholder-red-200/40 focus:outline-none focus:border-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-red-200 mb-1">Treść</label>
+                        <textarea id="post-content" rows="3" placeholder="Opisz czym się zajmujesz..." class="w-full px-4 py-2.5 rounded-none bg-[#331111] border border-red-300/40 text-white placeholder-red-200/40 focus:outline-none focus:border-white"></textarea>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="addPost()" class="px-5 py-2.5 rounded-none bg-white text-[#541F1F] font-bold text-sm hover:bg-red-100 transition uppercase tracking-wide">
+                            Opublikuj na liście
+                        </button>
+                        <button onclick="toggleNewPostForm()" class="px-5 py-2.5 rounded-none bg-[#331111] border border-red-300/30 text-red-200 text-sm hover:bg-black/40 transition uppercase tracking-wide">
+                            Anuluj
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Siatka kanciastych wpisów / projektów -->
+            <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                
+                <!-- Karta 1 -->
+                <article class="group p-6 sm:p-8 rounded-none bg-[#451818] border border-red-300/30 hover:border-white transition-all duration-300 flex flex-col justify-between shadow-[6px_6px_0px_rgba(30,10,10,0.45)]">
+                    <div>
+                        <div class="w-full h-56 mb-5 overflow-hidden border-2 border-red-300/30 bg-[#331111]">
+                            <img src="Bohaterski lot nad złotymi chmurami.png" onerror="this.onerror=null; this.src='https://placehold.co/800x450/331111/fca5a5?text=Bohaterski+lot+nad+zlotymi+chmurami.png';" alt="Bohaterski lot nad złotymi chmurami" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-red-200 mb-4">
+                            <span class="px-3 py-1 rounded-none bg-[#331111] text-red-100 border border-red-300/30 uppercase tracking-wider">Projekt #1</span>
+                            <span>13 grudnia 2026</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-red-200 transition">
+                            Bohaterski lot nad złotymi chmurami
+                        </h3>
+                        <p class="mt-3 text-red-100/85 text-sm sm:text-base leading-relaxed">
+                            Pierwszy krok za mną! Strona działa już pod własnym adresem, posiada animowane tło na górze oraz sekcję, w której będę dokumentować swoje kolejne pomysły i projekty.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-red-300/20 flex items-center justify-between text-sm text-red-200">
+                        <span>Status: W trakcie rozwoju</span>
+                        <a href="https://www.youtube.com/@Zukarox/featured" target="_blank" rel="noopener noreferrer" class="text-white font-medium hover:underline group-hover:translate-x-1 transition-transform">Czytaj więcej &rarr;</a>
+                    </div>
+                </article>
+
+                <!-- Karta 2 -->
+                <article class="group p-6 sm:p-8 rounded-none bg-[#451818] border border-red-300/30 hover:border-white transition-all duration-300 flex flex-col justify-between shadow-[6px_6px_0px_rgba(30,10,10,0.45)]">
+                    <div>
+                        <div class="w-full h-56 mb-5 overflow-hidden border-2 border-red-300/30 bg-[#331111]">
+                            <img src="a8f81441-5319-4988-94a0-84e3b8ec7b12.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x450/331111/fca5a5?text=a8f81441-5319-4988-94a0-84e3b8ec7b12.jpg';" alt="Starcie w komnacie" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-red-200 mb-4">
+                            <span class="px-3 py-1 rounded-none bg-[#331111] text-red-100 border border-red-300/30 uppercase tracking-wider">Projekt #2</span>
+                            <span>13 grudnia 2026</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-red-200 transition">
+                            Wejście do sali tronowej
+                        </h3>
+                        <p class="mt-3 text-red-100/85 text-sm sm:text-base leading-relaxed">
+                            Tutaj pojawi się opis kolejnej rzeczy, którą tworzę. Wystarczy edytować ten tekst w kodzie HTML i uzupełnić go własną historią.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-red-300/20 flex items-center justify-between text-sm text-red-200">
+                        <span>Status: W trakcie rozwoju</span>
+                        <a href="https://www.youtube.com/@Zukarox/featured" target="_blank" rel="noopener noreferrer" class="text-white font-medium hover:underline group-hover:translate-x-1 transition-transform">Czytaj więcej &rarr;</a>
+                    </div>
+                </article>
+
+                <!-- Karta 3 -->
+                <article class="group p-6 sm:p-8 rounded-none bg-[#451818] border border-red-300/30 hover:border-white transition-all duration-300 flex flex-col justify-between shadow-[6px_6px_0px_rgba(30,10,10,0.45)]">
+                    <div>
+                        <div class="w-full h-56 mb-5 overflow-hidden border-2 border-red-300/30 bg-[#331111]">
+                            <img src="Konfrontacja siły z arystokracją.png" onerror="this.onerror=null; this.src='https://placehold.co/800x450/331111/fca5a5?text=Konfrontacja+sily+z+arystokracja.png';" alt="Konfrontacja siły z arystokracją" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-red-200 mb-4">
+                            <span class="px-3 py-1 rounded-none bg-[#331111] text-red-100 border border-red-300/30 uppercase tracking-wider">Projekt #3</span>
+                            <span>13 grudnia 2026</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-red-200 transition">
+                            Konfrontacja siły z arystokracją
+                        </h3>
+                        <p class="mt-3 text-red-100/85 text-sm sm:text-base leading-relaxed">
+                            Opis kolejnego rozdziału lub materiału z kanału. Kliknij link poniżej, aby przejść bezpośrednio na mój kanał YouTube.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-red-300/20 flex items-center justify-between text-sm text-red-200">
+                        <span>Status: Planowane</span>
+                        <a href="https://www.youtube.com/@Zukarox/featured" target="_blank" rel="noopener noreferrer" class="text-white font-medium hover:underline group-hover:translate-x-1 transition-transform">Czytaj więcej &rarr;</a>
+                    </div>
+                </article>
+
+                <!-- Karta 4 -->
+                <article class="group p-6 sm:p-8 rounded-none bg-[#451818] border border-red-300/30 hover:border-white transition-all duration-300 flex flex-col justify-between shadow-[6px_6px_0px_rgba(30,10,10,0.45)]">
+                    <div>
+                        <div class="w-full h-56 mb-5 overflow-hidden border-2 border-red-300/30 bg-[#331111]">
+                            <img src="larp.jpg" onerror="this.onerror=null; this.src='https://placehold.co/800x450/331111/fca5a5?text=larp.jpg';" alt="Let's LARP" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-red-200 mb-4">
+                            <span class="px-3 py-1 rounded-none bg-[#331111] text-red-100 border border-red-300/30 uppercase tracking-wider">LARP</span>
+                            <span>13 grudnia 2026</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-red-200 transition">
+                            Let's LARP
+                        </h3>
+                        <p class="mt-3 text-red-100/85 text-sm sm:text-base leading-relaxed">
+                            Relacje, przygotowania i materiały z wydarzeń LARP. Więcej szczegółów znajdziesz na moim kanale YouTube.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-red-300/20 flex items-center justify-between text-sm text-red-200">
+                        <span>Status: W trakcie rozwoju</span>
+                        <a href="https://www.youtube.com/@Zukarox/featured" target="_blank" rel="noopener noreferrer" class="text-white font-medium hover:underline group-hover:translate-x-1 transition-transform">Czytaj więcej &rarr;</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- STOPKA -->
+    <footer class="bg-[#3D1515] border-t border-red-300/25 py-8 px-6 text-center text-xs sm:text-sm text-red-200/80">
+        <p>&copy; 2026 vel Wons &bull; autorstwa Franciszka Węsierskiego</p>
+    </footer>
+
+    <!-- SKRYPT DO OBSŁUGI DODAWANIA WPISÓW TESTOWYCH -->
+    <script>
+        function toggleNewPostForm() {
+            const panel = document.getElementById('new-post-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        function addPost() {
+            const titleInput = document.getElementById('post-title');
+            const tagInput = document.getElementById('post-tag');
+            const contentInput = document.getElementById('post-content');
+
+            const title = titleInput.value.trim();
+            const tag = tagInput.value.trim() || 'Nowy wpis';
+            const content = contentInput.value.trim();
+
+            if (!title || !content) return;
+
+            const grid = document.getElementById('posts-grid');
+            const article = document.createElement('article');
+            article.className = 'group p-6 sm:p-8 rounded-none bg-[#451818] border border-red-300/30 hover:border-white transition-all duration-300 flex flex-col justify-between shadow-[6px_6px_0px_rgba(30,10,10,0.45)]';
+            
+            const today = new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            article.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between text-xs text-red-200 mb-4">
+                        <span class="px-3 py-1 rounded-none bg-[#331111] text-red-100 border border-red-300/30 uppercase tracking-wider">${escapeHtml(tag)}</span>
+                        <span>${today}</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-red-200 transition">
+                        ${escapeHtml(title)}
+                    </h3>
+                    <p class="mt-3 text-red-100/85 text-sm sm:text-base leading-relaxed">
+                        ${escapeHtml(content)}
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-red-300/20 flex items-center justify-between text-sm text-red-200">
+                    <span>Status: Opublikowano</span>
+                    <a href="https://www.youtube.com/@Zukarox/featured" target="_blank" rel="noopener noreferrer" class="text-white font-medium hover:underline group-hover:translate-x-1 transition-transform">Czytaj więcej &rarr;</a>
+                </div>
+            `;
+
+            grid.prepend(article);
+
+            titleInput.value = '';
+            tagInput.value = '';
+            contentInput.value = '';
+            toggleNewPostForm();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
